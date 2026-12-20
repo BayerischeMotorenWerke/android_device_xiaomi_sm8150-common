@@ -83,9 +83,6 @@ on post-fs
     # set RLIMIT_MEMLOCK to 64MB
     setrlimit 8 67108864 67108864
 
-    start vendor.spdaemon
-    start vendor.sec_nvm
-
 on late-fs
     mount_all /vendor/etc/fstab.qcom --late
 
@@ -133,8 +130,7 @@ on boot
     chown system system /sys/kernel/hbtp/display_pwr
     chown system system /sys/kernel/qvr_external_sensor/fd
     chown system system /sys/class/drm/card0-DSI-1/doze_backlight
-    start rmt_storage
-    start rfs_access
+    start vendor.rmt_storage
 
     chown system system /sys/class/thermal/thermal_message/sconfig
 
